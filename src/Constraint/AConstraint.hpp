@@ -11,24 +11,26 @@
 #include <memory>
 #include <string>
 #include <ostream>
-#include <typeindex>
 
 #include "IConstraint.hpp"
 
 class AConstraint : public IConstraint {
 public:
-    explicit AConstraint();
+    explicit AConstraint() = default;
     ~AConstraint() override = default;
 
-    [[nodiscard]] const std::string& getName() const override;
     [[nodiscard]] std::type_index getType() const override;
+    [[nodiscard]] const std::string& getName() const override;
+
     [[nodiscard]] std::string getDataInfo() const override;
 
-    [[nodiscard]] std::string check() const override;
+    void setParentStand(const std::shared_ptr<Stand> &parentStand) override;
 
 protected:
+    [[nodiscard]] std::shared_ptr<Stand> getParentStand() const;
+
     std::string _name;
-    std::type_index _type;
+    std::weak_ptr<Stand> _parentStand;
 };
 
 inline std::ostream& operator<<(std::ostream& os, const std::shared_ptr<AConstraint>& constraint) {
