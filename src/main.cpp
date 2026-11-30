@@ -8,24 +8,32 @@
 #include <ostream>
 
 #include "Plan.hpp"
-#include "Electricity.hpp"
+#include "Transform.hpp"
 #include "Compatibility.hpp"
-#include "Transform/Transform.hpp"
+#include "ElectricalOutlet.hpp"
 
 int main() {
     const auto plan = std::make_shared<Plan>();
+
     const auto stand1 = std::make_shared<Stand>("Stand 1");
+
+    plan->addStand(stand1);
+    std::cout << plan << std::endl;
+
     const auto stand2 = std::make_shared<Stand>("Stand 2");
 
-    stand1->addConstraint<Electricity>();
-    stand2->addConstraint<Compatibility>();
+    plan->addObject<ElectricalOutlet>(0, 0, 0, 0);
+    std::cout << plan << std::endl;
 
-    const auto compatibilityConstraint = stand2->getConstraint<Compatibility>().get();
-    compatibilityConstraint->addIncompatibleStand(stand1);
-    plan->addStand(stand1);
+    stand2->getConstraint<Transform>()->translate(100, 100);
+    stand2->addConstraint<Compatibility>()->addIncompatibleStand(stand1, 100);
     plan->addStand(stand2);
     std::cout << plan << std::endl;
-    const auto transformConstraint = stand2->getConstraint<Transform>().get();
-    std::cout << transformConstraint->check(plan);
+
+    stand2->getConstraint<Compatibility>()->addIncompatibleStand(stand1, 100);
+    std::cout << plan << std::endl;
+
+    stand2->getConstraint<Compatibility>()->removeIncompatibleStand(stand1);
+    std::cout << plan << std::endl;
     return 0;
 }
