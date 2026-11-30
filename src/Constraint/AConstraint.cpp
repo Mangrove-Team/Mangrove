@@ -7,9 +7,6 @@
 
 #include "AConstraint.hpp"
 
-AConstraint::AConstraint():
-    _type(std::type_index(typeid(*this))) {}
-
 const std::string& AConstraint::getName() const {
     return _name;
 }
@@ -22,6 +19,10 @@ std::string AConstraint::getDataInfo() const {
     return "";
 }
 
-std::string AConstraint::check() const {
-    return "";
+void AConstraint::setParentStand(const std::shared_ptr<Stand> &parentStand) {
+    _parentStand = parentStand;
+}
+
+std::shared_ptr<Stand> AConstraint::getParentStand() const {
+    return _parentStand.lock();
 }

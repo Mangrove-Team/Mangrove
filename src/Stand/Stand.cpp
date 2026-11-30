@@ -6,10 +6,15 @@
 */
 
 #include "Stand.hpp"
-#include "Transform/Transform.hpp"
+#include "Transform.hpp"
 
-Stand::Stand(std::string name): _name(std::move(name)) {
+Stand::Stand(std::string name)
+    : _isPlaced(false), _name(std::move(name)) {
     addConstraint<Transform>();
+}
+
+bool Stand::isPlaced() const {
+    return _isPlaced;
 }
 
 const std::string& Stand::getName() const {
@@ -18,6 +23,10 @@ const std::string& Stand::getName() const {
 
 const std::map<std::type_index, std::shared_ptr<AConstraint>>& Stand::getConstraints() const {
     return _constraints;
+}
+
+void Stand::setIsPlaced(const bool value) {
+    _isPlaced = value;
 }
 
 void Stand::setName(const std::string& name) {

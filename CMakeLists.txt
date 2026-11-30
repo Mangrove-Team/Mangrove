@@ -22,16 +22,29 @@ add_executable(
         src/main.cpp
         src/Plan/Plan.cpp
         src/Stand/Stand.cpp
-        src/Constraint/AConstraint.cpp
-        src/Constraint/Transform/Transform.cpp
-        src/Constraint/Electricity/Electricity.cpp
-        src/Constraint/Compatibility/Compatibility.cpp)
+        src/Plan/Object/AObject.cpp
+        src/Constraint/Checker/AChecker.cpp
+        src/Constraint/Constraint/AConstraint.cpp
+        src/Constraint/Constraint/Transform/Transform.cpp
+        src/Constraint/Constraint/Electricity/Electricity.cpp
+        src/Plan/Object/ElectricalOutlet/ElectricalOutlet.cpp
+        src/Constraint/Checker/Transform/TransformChecker.cpp
+        src/Constraint/Constraint/Compatibility/Compatibility.cpp
+        src/Constraint/Checker/Electricity/ElectricityChecker.cpp
+        src/Constraint/Checker/Compatibility/CompatibilityChecker.cpp)
 
 target_include_directories(Mangrove PRIVATE
         src/Plan
         src/Stand
         src/Constraint
-        src/Constraint/Transform
-        src/Constraint/Electricity
-        src/Constraint/Compatibility
+        src/Plan/Object
+        src/Constraint/Checker
+        src/Constraint/Constraint
+        src/Plan/Object/ElectricalOutlet
+        src/Constraint/Checker/Transform
+        src/Constraint/Checker/Electricity
+        src/Constraint/Constraint/Transform
+        src/Constraint/Checker/Compatibility
+        src/Constraint/Constraint/Electricity
+        src/Constraint/Constraint/Compatibility
 )
