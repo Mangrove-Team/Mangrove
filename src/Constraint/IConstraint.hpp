@@ -12,14 +12,14 @@
 #include <typeindex>
 
 class IConstraint {
-public:
+    public:
     virtual ~IConstraint() = default;
 
     [[nodiscard]] virtual const std::string& getName() const = 0;
-    [[nodiscard]] virtual std::type_index getType() const = 0;
-    [[nodiscard]] virtual std::string getDataInfo() const = 0;
+    [[nodiscard]] virtual std::type_index getType() const    = 0;
+    [[nodiscard]] virtual std::string getDataInfo() const    = 0;
 
     [[nodiscard]] virtual std::string check() const = 0;
 };
 
-#endif //MANGROVE_ICONSTRAINT_HPP
+#endif // MANGROVE_ICONSTRAINT_HPP

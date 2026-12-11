@@ -8,7 +8,7 @@
 #include "Stand.hpp"
 #include "Transform/Transform.hpp"
 
-Stand::Stand(std::string name): _name(std::move(name)) {
+Stand::Stand(std::string name) : _name(std::move(name)) {
     addConstraint<Transform>();
 }
 

@@ -14,7 +14,7 @@ Compatibility::Compatibility() {
 std::string Compatibility::getDataInfo() const {
     std::string dataInfo;
 
-    for (const auto& stands: _incompatibleStands) {
+    for (const auto& stands : _incompatibleStands) {
         dataInfo += stands->getName() + ", ";
     }
     if (!dataInfo.empty()) {

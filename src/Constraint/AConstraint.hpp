@@ -9,14 +9,14 @@
 #define MANGROVE_ACONSTRAINT_HPP
 
 #include <memory>
-#include <string>
 #include <ostream>
+#include <string>
 #include <typeindex>
 
 #include "IConstraint.hpp"
 
 class AConstraint : public IConstraint {
-public:
+    public:
     explicit AConstraint();
     ~AConstraint() override = default;
 
@@ -26,14 +26,15 @@ public:
 
     [[nodiscard]] std::string check() const override;
 
-protected:
+    protected:
     std::string _name;
     std::type_index _type;
 };
 
-inline std::ostream& operator<<(std::ostream& os, const std::shared_ptr<AConstraint>& constraint) {
+inline std::ostream&
+operator<<(std::ostream& os, const std::shared_ptr<AConstraint>& constraint) {
     os << constraint->getName() << " (" << constraint->getDataInfo() << ")";
     return os;
 }
 
-#endif //MANGROVE_ACONSTRAINT_HPP
+#endif // MANGROVE_ACONSTRAINT_HPP

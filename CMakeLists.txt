@@ -1,37 +1,20 @@
-cmake_minimum_required(VERSION 3.21)
+# Mangrove Project - root
+# Builds the desktop app (logiciel/) from the repository root, so the CI, the
+# pre-commit clang-tidy hook (-p=build) and the IDE all share one build/ folder.
+# logiciel/ stays buildable on its own (cmake -S logiciel -B logiciel/build).
 
-project(Mangrove)
+cmake_minimum_required(VERSION 3.25)
 
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
+# vcpkg (MANGROVE_USE_VCPKG=ON) must pick its toolchain before project(), and
+# read the manifest from logiciel/ instead of the root.
+set(VCPKG_MANIFEST_DIR ${CMAKE_CURRENT_SOURCE_DIR}/logiciel CACHE PATH "vcpkg manifest directory")
+include(logiciel/cmake/VcpkgBootstrap.cmake)
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
+project(MangroveRoot LANGUAGES CXX)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Quick Qml Svg)
-include(InstallRequiredSystemLibraries)
-qt_policy(SET QTP0001 NEW)
-qt_policy(SET QTP0004 NEW)
+# Must be called here too, so ctest finds the tests from build/.
+enable_testing()
 
-add_executable(
-        Mangrove
-        src/main.cpp
-        src/Plan/Plan.cpp
-        src/Stand/Stand.cpp
-        src/Constraint/AConstraint.cpp
-        src/Constraint/Transform/Transform.cpp
-        src/Constraint/Electricity/Electricity.cpp
-        src/Constraint/Compatibility/Compatibility.cpp)
-
-target_include_directories(Mangrove PRIVATE
-        src/Plan
-        src/Stand
-        src/Constraint
-        src/Constraint/Transform
-        src/Constraint/Electricity
-        src/Constraint/Compatibility
-)
+add_subdirectory(logiciel)

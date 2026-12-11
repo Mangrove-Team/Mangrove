@@ -9,17 +9,17 @@
 #define MANGROVE_TRANSFORM_HPP
 
 #include <boost/geometry.hpp>
-#include <boost/geometry/geometries/polygon.hpp>
 #include <boost/geometry/geometries/point_xy.hpp>
+#include <boost/geometry/geometries/polygon.hpp>
 
-#include "Plan.hpp"
 #include "AConstraint.hpp"
+#include "Plan.hpp"
 
-using Point = boost::geometry::model::d2::point_xy<int>;
+using Point   = boost::geometry::model::d2::point_xy<int>;
 using Polygon = boost::geometry::model::polygon<Point>;
 
 class Transform : public AConstraint {
-public:
+    public:
     explicit Transform();
     ~Transform() override = default;
 
@@ -31,8 +31,8 @@ public:
 
     [[nodiscard]] std::string check(const std::shared_ptr<Plan>& plan) const;
 
-private:
+    private:
     Polygon _delimitation;
 };
 
-#endif //MANGROVE_TRANSFORM_HPP
+#endif // MANGROVE_TRANSFORM_HPP

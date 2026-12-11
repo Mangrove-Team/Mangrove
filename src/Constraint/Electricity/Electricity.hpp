@@ -13,13 +13,13 @@
 #include "AConstraint.hpp"
 
 class Electricity : public AConstraint {
-public:
+    public:
     explicit Electricity(float watt = 10.0f);
 
     [[nodiscard]] float getWatt() const;
     [[nodiscard]] std::string getDataInfo() const override;
-    
-private:
+
+    private:
     float _watt;
 };
 
@@ -28,4 +28,4 @@ inline std::ostream& operator<<(std::ostream& os, const Electricity& constraint)
     return os;
 }
 
-#endif //MANGROVE_ELECTRICITY_HPP
+#endif // MANGROVE_ELECTRICITY_HPP

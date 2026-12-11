@@ -7,13 +7,13 @@
 
 #include <ostream>
 
-#include "Plan.hpp"
-#include "Electricity.hpp"
 #include "Compatibility.hpp"
+#include "Electricity.hpp"
+#include "Plan.hpp"
 #include "Transform/Transform.hpp"
 
 int main() {
-    const auto plan = std::make_shared<Plan>();
+    const auto plan   = std::make_shared<Plan>();
     const auto stand1 = std::make_shared<Stand>("Stand 1");
     const auto stand2 = std::make_shared<Stand>("Stand 2");
 

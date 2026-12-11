@@ -7,7 +7,7 @@
 
 #include "Electricity.hpp"
 
-Electricity::Electricity(const float watt): _watt(watt) {
+Electricity::Electricity(const float watt) : _watt(watt) {
     _name = "Electricity";
 }
 

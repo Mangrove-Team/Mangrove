@@ -7,8 +7,8 @@
 
 #include "AConstraint.hpp"
 
-AConstraint::AConstraint():
-    _type(std::type_index(typeid(*this))) {}
+AConstraint::AConstraint() : _type(std::type_index(typeid(*this))) {
+}
 
 const std::string& AConstraint::getName() const {
     return _name;
