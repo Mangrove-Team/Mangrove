@@ -17,14 +17,14 @@
 
 class AConstraint : public IConstraint {
     public:
-    explicit AConstraint ();
-    ~AConstraint () override = default;
+    explicit AConstraint();
+    ~AConstraint() override = default;
 
-    [[nodiscard]] const std::string& getName () const override;
-    [[nodiscard]] std::type_index getType () const override;
-    [[nodiscard]] std::string getDataInfo () const override;
+    [[nodiscard]] const std::string& getName() const override;
+    [[nodiscard]] std::type_index getType() const override;
+    [[nodiscard]] std::string getDataInfo() const override;
 
-    [[nodiscard]] std::string check () const override;
+    [[nodiscard]] std::string check() const override;
 
     protected:
     std::string _name;
@@ -32,8 +32,8 @@ class AConstraint : public IConstraint {
 };
 
 inline std::ostream&
-operator<< (std::ostream& os, const std::shared_ptr<AConstraint>& constraint) {
-    os << constraint->getName () << " (" << constraint->getDataInfo () << ")";
+operator<<(std::ostream& os, const std::shared_ptr<AConstraint>& constraint) {
+    os << constraint->getName() << " (" << constraint->getDataInfo() << ")";
     return os;
 }
 

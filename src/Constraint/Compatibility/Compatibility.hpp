@@ -15,12 +15,12 @@
 
 class Compatibility : public AConstraint {
     public:
-    explicit Compatibility ();
+    explicit Compatibility();
 
-    [[nodiscard]] std::string getDataInfo () const override;
-    [[nodiscard]] const std::list<std::shared_ptr<Stand>>& getIncompatibleStands () const;
+    [[nodiscard]] std::string getDataInfo() const override;
+    [[nodiscard]] const std::list<std::shared_ptr<Stand>>& getIncompatibleStands() const;
 
-    void addIncompatibleStand (const std::shared_ptr<Stand>& stand);
+    void addIncompatibleStand(const std::shared_ptr<Stand>& stand);
 
     private:
     std::list<std::shared_ptr<Stand>> _incompatibleStands;

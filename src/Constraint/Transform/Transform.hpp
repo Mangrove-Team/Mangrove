@@ -20,16 +20,16 @@ using Polygon = boost::geometry::model::polygon<Point>;
 
 class Transform : public AConstraint {
     public:
-    explicit Transform ();
-    ~Transform () override = default;
+    explicit Transform();
+    ~Transform() override = default;
 
-    [[nodiscard]] std::string getDataInfo () const override;
-    [[nodiscard]] const Polygon& getDelimitation () const;
+    [[nodiscard]] std::string getDataInfo() const override;
+    [[nodiscard]] const Polygon& getDelimitation() const;
 
-    void addPoint (int x, int y);
-    void changePoint (int index, int x, int y, const std::list<std::shared_ptr<Transform>>& other);
+    void addPoint(int x, int y);
+    void changePoint(int index, int x, int y, const std::list<std::shared_ptr<Transform>>& other);
 
-    [[nodiscard]] std::string check (const std::shared_ptr<Plan>& plan) const;
+    [[nodiscard]] std::string check(const std::shared_ptr<Plan>& plan) const;
 
     private:
     Polygon _delimitation;
