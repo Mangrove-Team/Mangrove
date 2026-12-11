@@ -11,7 +11,9 @@ repos:
         args: [--version=21.1.6, -p=build]
         additional_dependencies: [clang-tidy==21.1.6]
         # Only compiled with -DMANGROVE_FUZZ=ON (Clang + libFuzzer): not in build/compile_commands.json.
-        exclude: ^logiciel/tests/fuzz/
+        # Also excluded: src/ (backend prototype, not yet integrated into logiciel/ nor built by CMake).
+        # Remove ^src/ once it is migrated into the CMake build.
+        exclude: ^(logiciel/tests/fuzz/|src/)
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.4.0
     hooks:
