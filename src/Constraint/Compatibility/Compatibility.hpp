@@ -10,19 +10,20 @@
 
 #include <list>
 
-#include "Stand.hpp"
 #include "AConstraint.hpp"
+#include "Stand.hpp"
 
 class Compatibility : public AConstraint {
-public:
-    explicit Compatibility();
+    public:
+    explicit Compatibility ();
 
-    [[nodiscard]] std::string getDataInfo() const override;
-    [[nodiscard]] const std::list<std::shared_ptr<Stand>>& getIncompatibleStands() const;
+    [[nodiscard]] std::string getDataInfo () const override;
+    [[nodiscard]] const std::list<std::shared_ptr<Stand>>& getIncompatibleStands () const;
 
-    void addIncompatibleStand(const std::shared_ptr<Stand>& stand);
-private:
+    void addIncompatibleStand (const std::shared_ptr<Stand>& stand);
+
+    private:
     std::list<std::shared_ptr<Stand>> _incompatibleStands;
 };
 
-#endif //MANGROVE_COMPATIBILITY_HPP
+#endif // MANGROVE_COMPATIBILITY_HPP
